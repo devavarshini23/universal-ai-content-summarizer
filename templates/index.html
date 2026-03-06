@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal AI Content Summarizer (U-ACS)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1><span class="gradient-text">U-ACS</span> Summarizer</h1>
+            <p>Summarize text, audio, video, or YouTube instantly.</p>
+        </header>
+
+        <main>
+            <section class="upload-section glass-panel">
+                <div class="tabs">
+                    <button class="tab active" data-target="file-upload">File Upload</button>
+                    <button class="tab" data-target="url-upload">YouTube URL</button>
+                </div>
+
+                <div id="file-upload" class="tab-content active">
+                    <div class="drop-zone" id="drop-zone">
+                        <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                        <p>Drag & Drop your file or <span class="highlight">Browse</span></p>
+                        <input type="file" id="file-input" accept=".txt,.pdf,.mp3,.wav,.mp4,.avi,.mov,.flac,.m4a" hidden>
+                        <p class="small-text">Supported: TXT, PDF, MP3, WAV, MP4, AVI</p>
+                    </div>
+                </div>
+
+                <div id="url-upload" class="tab-content">
+                    <div class="input-group">
+                        <i class="fab fa-youtube yt-icon"></i>
+                        <input type="text" id="youtube-url" placeholder="https://www.youtube.com/watch?v=...">
+                    </div>
+                </div>
+
+                <button id="process-btn" class="primary-btn">Generate Summary <i class="fas fa-magic"></i></button>
+
+                <div id="progress-container" class="hidden">
+                    <p id="status-text">Processing...</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="results-section" class="results-section hidden">
+                <div class="glass-panel results-panel">
+                    <h2>Generated Summaries</h2>
+                    <div class="summary-tabs">
+                        <button class="s-tab active" data-target="short-req">Short</button>
+                        <button class="s-tab" data-target="medium-req">Medium</button>
+                        <button class="s-tab" data-target="detailed-req">Detailed</button>
+                        <button class="s-tab" data-target="transcript-req">Transcript</button>
+                    </div>
+
+                    <div id="short-req" class="s-content active">
+                        <div id="short-summary-content" class="content-box"></div>
+                    </div>
+                    <div id="medium-req" class="s-content hidden">
+                        <div id="medium-summary-content" class="content-box"></div>
+                    </div>
+                    <div id="detailed-req" class="s-content hidden">
+                        <div id="detailed-summary-content" class="content-box"></div>
+                    </div>
+                    <div id="transcript-req" class="s-content hidden">
+                        <div class="meta-info">
+                            <span id="detected-lang" class="badge">Lang: En</span>
+                            <span id="word-count" class="badge">Words: 0</span>
+                        </div>
+                        <div id="transcript-content" class="content-box transcript-box"></div>
+                    </div>
+
+                    <div class="actions">
+                        <button id="download-txt" class="secondary-btn"><i class="fas fa-download"></i> Download TXT</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
