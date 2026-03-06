@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 fastapi
 uvicorn
 python-multipart
@@ -18,3 +19,25 @@ asyncer
 setuptools
 audioop-lts
 pypdf
+=======
+fastapi
+uvicorn
+python-multipart
+jinja2
+pydantic
+pydantic-settings
+torch
+transformers
+openai-whisper
+pydub
+sentencepiece
+yt-dlp
+accelerate
+rouge-score
+bert-score
+jiwer
+asyncer
+setuptools
+audioop-lts
+pypdf
+>>>>>>> 4cfa0a927d6b6ce09e4f70003a3f6392e0d83f9b
